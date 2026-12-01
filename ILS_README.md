@@ -748,16 +748,12 @@ Start from scratch without any deployment:
 
         /usr/bin/xdg-open "https://${LICENSING_URL}/bundled_products?token=${TOKEN}" 
     
-    ![ILS_Bundled_Products_Page_WAS.png](./images/media/ILS_Bundled_Products_Page.png)
+    ![ILS_Bundled_Products_Page_WAS.png](./images/media/ILS_Bundled_Products_Page_WAS.png)
 
-    For each bundled product, the quantities are reported:
+    For each bundled product, the quantities are reported. In this case, there is only one bundled product listed:
     
-    - IBM WebSphere Application Server with a metricMeasuredQuantity of 4 VPCs (5 pods of 0.8 cores) and a metricConvertedQuantity of 1 based on the EAR ratio 11:2.
-    This reflects the current deployment of Liberty Base.
-
-    - IBM WebSphere Application Server Liberty Core with a metricMeasuredQuantity of 8 VPCs (10 pods of 0.8 cores) and a metricConvertedQuantity of 1 based on the EAR ratio 11:1.
-
-
+    - IBM WebSphere Application Server with a metricMeasuredQuantity of 8 VPCs and a metricConvertedQuantity of 2 based on the EAR ratio 11:2.
+    This does not reflect the current deployment of Liberty Base but the scenario where 1 pods was deployed with EAR annotations but without a cpu limit, so capped at 8 cores.
 
 
 ## 4.3: Deploy another Liberty application and track it using the IBM License Service (ILS)
