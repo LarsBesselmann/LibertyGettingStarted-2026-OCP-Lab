@@ -610,7 +610,7 @@ Start from scratch without any deployment:
 
        /usr/bin/xdg-open "https://${LICENSING_URL}/products?token=${TOKEN}"
 
-    ![ILS_Product_Page_WAS](./images/media/ILS_Products_Page_WAS.png)
+    ![ILS_Products_Page_WAS.png](./images/media/ILS_Products_Page_WAS.png)
 
     If WebSphere Application Server is not listed there, wait a moment and then reload the page. The discovery might take a minute or more.
 
