@@ -698,7 +698,7 @@ Start from scratch without any deployment:
     
     - A CPU limit has been recognized, so only those cores will be licensed (here 0.8 cores).
     - The total number of cores running WebSphere Liberty Base is 0.8 which will be rounded up to 1 core, which results in a WAS metric value of 1.
-    - As only 1 core must be licensed with WAS Base and the EAR ratio 11:2 applies, the EAR metric value is 2.
+    - As only 1 core must be licensed with WAS Base and the EAR ratio 11:2 applies, the EAR metric value is 1.
 
 12. Add additional replicas.
 
