@@ -575,14 +575,14 @@ Start from scratch without any deployment:
 
     If you see any Liberty instances, delete the related deployments.
 
-2. Create an OCP deployment for Liberty dev
+2. Create an OCP deployment for Liberty based on the configuration in 'dev':
 
        cd ~/Student/deploy
        oc apply -n apps-pbw -f dev/plantsbywebsphereee6-secret.yaml
        oc apply -n apps-pbw -f dev/plantsbywebsphereee6-configmap.yaml
        oc apply -n apps-pbw -f dev/application-cr.yaml
 
-3. Verify the deployment
+3. Verify the deployment:
 
        oc get deployment -n apps-pbw
 
@@ -592,7 +592,7 @@ Start from scratch without any deployment:
         plantsbywebsphereee6   1/1     1            1    
 
 
-4. Reload the ILS Status page and it should show a Liberty instance.
+4. Reload the ILS Status page and it should show a Liberty instance:
 
     ![ILS_Status-Page-1WLP-noLimit.png](./images/media/ILS_Status-Page-1WLP-noLimit.png)
     
@@ -612,7 +612,7 @@ Start from scratch without any deployment:
 
     ![ILS_Product_Page_WAS](./images/media/ILS_Products_Page_WAS.png)
 
-    If WebSphere Application Server is not listed there, wait a moment and then reload the page.
+    If WebSphere Application Server is not listed there, wait a moment and then reload the page. The discovery might take a minute or more.
 
 6. Compare the findings with the deployment file.
 
@@ -625,6 +625,11 @@ Start from scratch without any deployment:
     - No CPU limit has been specified
 
 7. Adjust the deployment to add entitlement details.
+    - Add the WebSphere Edition `IBM WebSphere Application Server`
+    - Add the Metric `Virtual Processor Core (VPC)`
+    - Add the Product Entitlement `IBM Enterprise Application Runtimes`
+    
+    To set these values, use the following commands: 
 
        cd ~/Student/deploy
        sed -i "s|#edition: IBM WebSphere Application Server|edition: IBM WebSphere Application Server|g" dev/application-cr.yaml
@@ -635,12 +640,12 @@ Start from scratch without any deployment:
     ![ILS_application-cr2](./images/media/ILS_application-cr2.png)
 
         
-8. Apply the changes and see the results: 
+8. Apply the changed configuration and see the results: 
    
        cd ~/Student/deploy
        oc apply -n apps-pbw -f dev/application-cr.yaml
 
-    Reload the ILS Status page and take a look at the changes.
+    Reload the ILS Status page and take a look at the changes:
 
     ![ILS_Status-Page-2WLP-noLimit.png](./images/media/ILS_Status-Page-2WLP-noLimit.png)
     
