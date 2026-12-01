@@ -428,11 +428,11 @@ The IBM License Service is not installed by default. But it is best practice to 
     - pub_key.pem
     - checksum.txt
 
-    You will look into the files later in the tutorial.
+    You will look into the files later in the tutorial when Liberty instances have been deployed.
 
-Useful links how to install the IBM License Service: 
-https://www.ibm.com/docs/en/cloud-paks/foundational-services/4.x?topic=service-installing-license)
-https://www.ibm.com/docs/en/cloud-paks/foundational-services/4.x?topic=registry-installing-license-service-openshift-container-platform
+Useful links how to install the IBM License Service:
+- https://www.ibm.com/docs/en/cloud-paks/foundational-services/4.x?topic=service-installing-license
+- https://www.ibm.com/docs/en/cloud-paks/foundational-services/4.x?topic=registry-installing-license-service-openshift-container-platform
 
 # Part 4: Track Liberty Deployments via IBM License Service 
 
