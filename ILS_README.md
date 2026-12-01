@@ -740,6 +740,25 @@ Start from scratch without any deployment:
     
     This is due to the fact that the products page reports always the peak and will not change until the peak per product increases or the peak expired (date is more than 30 days old). 
 
+15. Access the **IBM License Service** page for **Bundled products**:
+
+    ILS provides a **Bundled products report (last 30 days)**.
+    The report can be accessed via the ILS Portal.
+
+
+       /usr/bin/xdg-open "https://${LICENSING_URL}/bundled_products?token=${TOKEN}" 
+    
+    ![ILS_Bundled_Products_Page_WAS.png](./images/media/ILS_Bundled_Products_Page.png)
+
+    For each bundled product, the quantities are reported:
+    
+    - IBM WebSphere Application Server with a metricMeasuredQuantity of 4 VPCs (5 pods of 0.8 cores) and a metricConvertedQuantity of 1 based on the EAR ratio 11:2.
+    This reflects the current deployment of Liberty Base.
+
+    - IBM WebSphere Application Server Liberty Core with a metricMeasuredQuantity of 8 VPCs (10 pods of 0.8 cores) and a metricConvertedQuantity of 1 based on the EAR ratio 11:1.
+
+
+
 
 ## 4.3: Deploy another Liberty application and track it using the IBM License Service (ILS)
 
