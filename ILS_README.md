@@ -635,9 +635,12 @@ Start from scratch without any deployment:
        sed -i "s|#edition: IBM WebSphere Application Server|edition: IBM WebSphere Application Server|g" dev/application-cr.yaml
        sed -i "s|#metric: Virtual Processor Core (VPC)|metric: Virtual Processor Core (VPC)|g" dev/application-cr.yaml
        sed -i "s|#productEntitlementSource: IBM WebSphere Hybrid Edition|productEntitlementSource: IBM Enterprise Application Runtimes|g" dev/application-cr.yaml
+
+    Then review the changes to the last few lines:
+
        cat dev/application-cr.yaml
     
-    ![ILS_application-cr2](./images/media/ILS_application-cr2.png)
+    ![ILS_application-cr_EAR1.png](./images/media/ILS_application-cr_EAR1.png)
 
         
 8. Apply the changed configuration and see the results: 
