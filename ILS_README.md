@@ -378,6 +378,9 @@ The IBM License Service is not installed by default. But it is best practice to 
 
        oc get route -n ibm-licensing -o jsonpath='{range .items[*]}{.spec.host}{"\n"}{end}'
 
+    The command should return something like `ibm-licensing-service-instance-ibm-licensing.apps.itz-eghtd1.infra02-lb.dal12.techzone.ibm.com`. If nothing is returned, wait a minute or so and then try the command again. Finally, it should return the route. 
+
+
 2. Get the authentication token
 
        export LICENSING_URL=$(oc get route -n ibm-licensing -o jsonpath='{range .items[*]}{.spec.host}{"\n"}{end}')
