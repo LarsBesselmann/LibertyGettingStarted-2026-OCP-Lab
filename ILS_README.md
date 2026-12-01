@@ -746,7 +746,7 @@ Start from scratch without any deployment:
     The report can be accessed via the ILS Portal.
 
 
-       /usr/bin/xdg-open "https://${LICENSING_URL}/bundled_products?token=${TOKEN}" 
+        /usr/bin/xdg-open "https://${LICENSING_URL}/bundled_products?token=${TOKEN}" 
     
     ![ILS_Bundled_Products_Page_WAS.png](./images/media/ILS_Bundled_Products_Page.png)
 
