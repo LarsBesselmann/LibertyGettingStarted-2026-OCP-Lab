@@ -726,6 +726,20 @@ Start from scratch without any deployment:
     
     - As only 4 cores must be licensed with WAS Base and the ratio 11:2 applies, the EAR metric value is 1.
 
+14. Access the **IBM License Service** page for **Products**:
+
+    The product page shows all products that have been discovered over time. For each product, the peak value is shown.
+
+       /usr/bin/xdg-open "https://${LICENSING_URL}/products?token=${TOKEN}"
+
+    ![ILS_Products_Page_WAS_EAR2](./images/media/ILS_Products_Page_WAS_EAR2.png)
+
+    As you can see, the products page looks the same as before:
+    - It still reports for EAR a metricQuanity of 2 even though the number of currently used EAR entitlements is only 1. 
+    - It still reports WAS as standalone product based on VPCs even though the WAS instance is no longer running. 
+    
+    This is due to the fact that the products page reports always the peak and will not change until the peak per product increases or the peak expired (date is more than 30 days old). 
+
 
 ## 4.3: Deploy another Liberty application and track it using the IBM License Service (ILS)
 
