@@ -1001,12 +1001,12 @@ Comment: In the scenario covered in the lab, Liberty Core was deployed on the se
     
         As you can see, the product page contains 2 products.
 
-        ![ILS_Products_Page_WAS_EAR2.png](./images/media/ILS_Products_Page_WAS_EAR2.png)
+        ![ILS_Products_Page_WAS_EAR3.png](./images/media/ILS_Products_Page_WAS_EAR3.png)
     
         For each product, the quantities are reported:
 
-        - **IBM Enterprise Application Runtimes** with a quantity of 2 VPCs.
-        As you can see from the metricPeakDate, this is not the current deployment but from the day before where Liberty Core was not deployed. The reason is that the deployment of Liberty Core did not increase the peak value of EAR.
+        - **IBM Enterprise Application Runtimes** with a quantity of 3 VPCs.
+        As you can see from the metricPeakDate, this is the current deployment.
         - WebSphere Application Server still reflects the intial WAS deployment when no annotations and no CPU limit was set.
 
     5. Access the **IBM License Service** page for **Bundled products**:
@@ -1015,10 +1015,15 @@ Comment: In the scenario covered in the lab, Liberty Core was deployed on the se
 
             /usr/bin/xdg-open "https://${LICENSING_URL}/bundled_products?token=${TOKEN}" 
     
-        ![ILS_Bundled_Products_Page_WAS.png](./images/media/ILS_Bundled_Products_Page_WAS.png)
+        ![ILS_Bundled_Products_Page_WAS_Core.png](./images/media/ILS_Bundled_Products_Page_WAS_Core.png)
 
-        As you can see, **Liberty Core** is not listed. This is due to the fact that the first peak value of 2 for EAR was on the first day when Liberty Core was not deployed and the metricQuantity of 2 was a result of the WAS deployment (where WAS was deployed with EAR annotations but without a CPU limit defined). 
+        As you can see, now two bundled products are listed:
+        - **Liberty Core** is now listed and contributes a **metricConvertedQuantity of 1**. The peak value was reached first on the first day.
+        - **WAS** now contributes a **metricConvertedQuantity of 2** to EAR. The peak value was reached first on the second day.
 
+    6. Feel free to create a new snapshot or take at the one that has been captured during tutorial creation. 
+
+            ls ~/Student/ILS/audit_snapshot_2_*.zip
 
 
 ## 4.5: License capping 
