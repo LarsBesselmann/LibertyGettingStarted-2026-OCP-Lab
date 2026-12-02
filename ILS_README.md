@@ -758,7 +758,9 @@ Start from scratch without any deployment:
 
 ## 4.3: Deploy another Liberty application and track it using the IBM License Service (ILS)
 
-The current deployment assumes that the application requires Liberty Base entitlements. But in fact, the deployment only requires WebSphere Liberty Core.
+The current deployment assumes that the application requires Liberty Base entitlements. But in fact, the deployment only requires WebSphere Liberty Core. Therefore you will trigger a second deployment.
+
+Comment: In the scenario covered in the lab, Liberty Core was deployed on the second day to provide more insight.
 
 1. Review the **Technology Report** which is part of the migration plan and you will find out that the application only requires WebSphere Liberty Core.
 
@@ -834,54 +836,46 @@ The current deployment assumes that the application requires Liberty Base entitl
         ![ILS_Status-Page-5WLP-Replica.png](./images/media/ILS_Status-Page-5WLP-Replica.png)
     
         As you can see, two products are now contributing to the overall number of entitlements.
-        - WebSphere Application Server Liberty Core with 10 pods of 0.8 cores each, so 8 cores in total.
+        - **WebSphere Application Server Liberty Core** with 10 pods of 0.8 cores each, so 8 cores in total.
             - This results in a Liberty Core metric value of 8. 
             - Due to the EAR ratio 11:1, this deployment requires 1 VPC of EAR.
-        - WebSphere Application Server (Base) with 5 pods of 0.8 cores each, so 4 cores in total.
+        - **WebSphere Application Server** (Base) with 5 pods of 0.8 cores each, so 4 cores in total.
             - This results in a WAS metric value of 4. 
-            - Due to the EAR ratio 11:2, this deployment requires 1 VPC of EAR.
+            - Due to the EAR ratio 11:2, this deployment requires 1 VPC of EAR. 
 
 ## 4.4: Access the other statistics of the IBM License Service (ILS)
 
 1. Access the **IBM License Service** page for **Products**:
 
-    ILS provides a **Products report (last 30 days)**.
-    The report can be accessed via the ILS Portal.
+    The **Products** page displays the **Products report (last 30 days)**. Either reload the related browser page or open it via: 
 
        /usr/bin/xdg-open "https://${LICENSING_URL}/products?token=${TOKEN}"
     
     As you can see, the product page contains 2 products.
 
-    ![ILS_Products_Page.png](./images/media/ILS_Products_Page.png)
+    ![ILS_Products_Page_WAS_EAR2.png](./images/media/ILS_Products_Page_WAS_EAR2.png)
     
     For each product, the quantities are reported:
 
-    - IBM Enterprise Application Runtimes with a quantity of 2 VPCs.
-    This reflects the current deployment of Liberty Base and Liberty Core.
-    - WebSphere Application Server reflects the intial deployment when no annotations and no CPU limit was set.
-
-    HINTs: If you only see a metricQuantity of 1, this means that ILS has not scanned the environment after the Liberty Core deployment. Wait a few minutes and then reload the page.
-
+    - **IBM Enterprise Application Runtimes** with a quantity of 2 VPCs.
+    As you can see from the metricPeakDate, this is not the current deployment but from the day before where Liberty Core was not deployed. The reason is that the deployment of Liberty Core did not increase the peak value of EAR.
+    - WebSphere Application Server still reflects the intial WAS deployment when no annotations and no CPU limit was set.
 
 2. Access the **IBM License Service** page for **Bundled products**:
 
-    ILS provides a **Bundled products report (last 30 days)**.
-    The report can be accessed via the ILS Portal.
-
+    The **Bundled Products** page displays the **Bundled products report (last 30 days)**. Either reload the related browser page or open it via: 
 
        /usr/bin/xdg-open "https://${LICENSING_URL}/bundled_products?token=${TOKEN}" 
     
-    ![ILS_Bundled_Products_Page.png](./images/media/ILS_Bundled_Products_Page.png)
+    ![ILS_Bundled_Products_Page_WAS.png](./images/media/ILS_Bundled_Products_Page_WAS.png)
 
-    For each bundled product, the quantities are reported:
-    
-    - IBM WebSphere Application Server with a metricMeasuredQuantity of 4 VPCs (5 pods of 0.8 cores) and a metricConvertedQuantity of 1 based on the EAR ratio 11:2.
-    This reflects the current deployment of Liberty Base.
-
-    - IBM WebSphere Application Server Liberty Core with a metricMeasuredQuantity of 8 VPCs (10 pods of 0.8 cores) and a metricConvertedQuantity of 1 based on the EAR ratio 11:1.
-
+    As you can see, **Liberty Core** is not listed. This is due to the fact that the first peak value of 2 for EAR was on the first day when Liberty Core was not deployed and the metricQuantity of 2 was a result of the WAS deployment (where WAS was deployed with EAR annotations but without a CPU limit defined). 
 
 3. Review the **IBM License Service Snapshot** report.zip:
+
+    In the screenshots below, I deployed Liberty Core on the second day. Therefore the following screenshots might look slightly different than yours.
+
+
 
     1. Backup existing snapshots and retrieve the snapshot
 
