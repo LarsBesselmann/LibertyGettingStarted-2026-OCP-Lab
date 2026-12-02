@@ -966,7 +966,7 @@ Comment: In the scenario covered in the lab, Liberty Core was deployed on the se
     1. Change the CPU limit for stage from 0.8 to 1.2.
 
            cd ~/Student/deploy
-           sed -i "s|cpu: 800m|cpu: 1200m|g" dev/application-cr.yaml
+           sed -i "s|cpu: 800m|cpu: 1100m|g" dev/application-cr.yaml
 
     2. Review the changes
 
