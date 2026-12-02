@@ -961,6 +961,53 @@ Comment: In the scenario covered in the lab, Liberty Core was deployed on the se
 
             cat temp/unrecognized-apps-20*.csv
 
+4. Adjust the WAS deployment slightly to increase the peak for EAR.
+
+    1. Change the CPU limit for stage from 0.8 to 1.2.
+
+           cd ~/Student/deploy
+           sed -i "s|cpu: 800m|cpu: 1200m|g" dev/application-cr.yaml
+
+    2. Review the changes
+
+          cat dev/application-cr.yaml
+
+        ![ILS_application-cr6](./images/media/ILS_application-cr6.png)
+
+
+    3. Deploy the updated application to dev
+
+           cd ~/Student/deploy
+           oc apply -n apps-pbw -f dev/application-cr.yaml
+
+    4. Access the **IBM License Service** page for **Products**:
+
+        Either reload the related browser page or open it via: 
+
+            /usr/bin/xdg-open "https://${LICENSING_URL}/products?token=${TOKEN}"
+    
+        As you can see, the product page contains 2 products.
+
+        ![ILS_Products_Page_WAS_EAR2.png](./images/media/ILS_Products_Page_WAS_EAR2.png)
+    
+        For each product, the quantities are reported:
+
+        - **IBM Enterprise Application Runtimes** with a quantity of 2 VPCs.
+        As you can see from the metricPeakDate, this is not the current deployment but from the day before where Liberty Core was not deployed. The reason is that the deployment of Liberty Core did not increase the peak value of EAR.
+        - WebSphere Application Server still reflects the intial WAS deployment when no annotations and no CPU limit was set.
+
+    5. Access the **IBM License Service** page for **Bundled products**:
+
+        Either reload the related browser page or open it via: 
+
+            /usr/bin/xdg-open "https://${LICENSING_URL}/bundled_products?token=${TOKEN}" 
+    
+        ![ILS_Bundled_Products_Page_WAS.png](./images/media/ILS_Bundled_Products_Page_WAS.png)
+
+        As you can see, **Liberty Core** is not listed. This is due to the fact that the first peak value of 2 for EAR was on the first day when Liberty Core was not deployed and the metricQuantity of 2 was a result of the WAS deployment (where WAS was deployed with EAR annotations but without a CPU limit defined). 
+
+
+
 ## 4.5: License capping 
 
 IBM License Service applies capping on node level if the sum of pods cpu limits exceeds the node capacity. Capping is indicated in the ILS Status Page by the message "**Capping at node level - sum of pods cpu limits exceeds node capacity**". 
