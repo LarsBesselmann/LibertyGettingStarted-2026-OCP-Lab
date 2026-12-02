@@ -972,7 +972,7 @@ Comment: In the scenario covered in the lab, Liberty Core was deployed on the se
 
             cat dev/application-cr.yaml
 
-        ![ILS_application-cr6](./images/media/ILS_application-cr6.png)
+        ![ILS_application-cr6a](./images/media/ILS_application-cr6a.png)
 
 
     3. Deploy the updated application to dev
@@ -980,7 +980,19 @@ Comment: In the scenario covered in the lab, Liberty Core was deployed on the se
            cd ~/Student/deploy
            oc apply -n apps-pbw -f dev/application-cr.yaml
 
-    4. Access the **IBM License Service** page for **Products**:
+    4. Reload the ILS Status page and take a look at the changes.
+
+        ![ILS_Status-Page-5WLP-Replica.png](./images/media/ILS_Status-Page-5WLP-Replica.png)
+    
+        As you can see, two products are now contributing to the overall number of entitlements.
+        - **WebSphere Application Server Liberty Core** with 10 pods of 0.8 cores each, so 8 cores in total.
+            - This results in a Liberty Core metric value of 8. 
+            - Due to the EAR ratio 11:1, this deployment requires 1 VPC of EAR.
+        - **WebSphere Application Server** (Base) with 5 pods of 0.8 cores each, so 4 cores in total.
+            - This results in a WAS metric value of 4. 
+            - Due to the EAR ratio 11:2, this deployment requires 1 VPC of EAR. 
+
+    5. Access the **IBM License Service** page for **Products**:
 
         Either reload the related browser page or open it via: 
 
