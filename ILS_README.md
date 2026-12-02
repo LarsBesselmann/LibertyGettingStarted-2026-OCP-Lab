@@ -405,18 +405,18 @@ The IBM License Service is not installed by default. But it is best practice to 
 
     ![ILS_Status-Page-noWLP.png](./images/media/ILS_Status-Page-noWLP.png)
 
-5. Retrieve the licensing snapshot report.zip file:
+5. Retrieve the licensing snapshot audit_snapshot.zip file:
 
        mkdir ~/Student/ILS_reports
        cd ~/Student/ILS_reports
        timestamp=$(date +"%Y-%m-%d_%H_%M_%S")
-       curl -k "https://${LICENSING_URL}/snapshot?token=${TOKEN}" --output report_$timestamp.zip
+       curl -k "https://${LICENSING_URL}/snapshot?token=${TOKEN}" --output audit_snapshot_$timestamp.zip
 
     Take a look at the content via the command:
 
-       unzip -l report_*.zip
+       unzip -l audit_snapshot_*.zip
 
-    The report.zip contains files like:
+    The audit_snapshot*.zip contains files like:
     - bundled_products_2026-10-25_2026-11-24_itz-mopxrw-master-1.csv
     - products_2026-10-25_2026-11-24_itz-mopxrw-master-1.csv
     - bundled_products_daily_2026-10-25_2026-11-24_itz-mopxrw-master-1.csv
@@ -871,10 +871,11 @@ Comment: In the scenario covered in the lab, Liberty Core was deployed on the se
 
     As you can see, **Liberty Core** is not listed. This is due to the fact that the first peak value of 2 for EAR was on the first day when Liberty Core was not deployed and the metricQuantity of 2 was a result of the WAS deployment (where WAS was deployed with EAR annotations but without a CPU limit defined). 
 
-3. Review the **IBM License Service Snapshot** report.zip:
+3. Review the **IBM License Service Snapshot** audit_snapshot*.zip:
 
-    In the screenshots below, I deployed Liberty Core on the second day. Therefore the following screenshots might look slightly different than yours.
-
+    In the screenshots below, I deployed Liberty Core on the second day. Therefore the following screenshots might look slightly different than yours. Below the instructions to create your own snapshot. But if you prefer, you can also use the following snapshot:
+    
+       ls ~/Student/ILS/audit_snapshot_2026-11-02_2026-12-02_itz-eghtd1-master-1.zip
 
 
     1. Backup existing snapshots and retrieve the snapshot
@@ -883,13 +884,13 @@ Comment: In the scenario covered in the lab, Liberty Core was deployed on the se
            cd ~/Student/ILS_reports
            mv report_*.zip backups
            timestamp=$(date +"%Y-%m-%d_%H_%M_%S")
-           curl -k "https://${LICENSING_URL}/snapshot?token=${TOKEN}" --output report_$timestamp.zip
+           curl -k "https://${LICENSING_URL}/snapshot?token=${TOKEN}" --output audit_snapshot_$timestamp.zip
 
     2. Extract the content into a temp directory:
 
            rm -rf ~/Student/ILS_reports/temp 
            mkdir -p ~/Student/ILS_reports/temp 
-           unzip report_*.zip -d ~/Student/ILS_reports/temp 
+           unzip audit_snapshot_*.zip -d ~/Student/ILS_reports/temp 
 
     3. Review the csv for **bundled products**
 
