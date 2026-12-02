@@ -781,7 +781,7 @@ The current deployment assumes that the application requires Liberty Base entitl
             cd ~/Student/deploy
             cp -r dev stage
 
-    2. For the stage environment, change the Liberty application and deployment name from `plantsbywebsphereee6` to `plantsbywebsphereee6s`:
+    2. For the stage environment, change the name of the Liberty application from `plantsbywebsphereee6` to `plantsbywebsphereee6s`:
 
            sed -i '0,/name: plantsbywebsphereee6/s/name: plantsbywebsphereee6/name: plantsbywebsphereee6s/' stage/application-cr.yaml
 
