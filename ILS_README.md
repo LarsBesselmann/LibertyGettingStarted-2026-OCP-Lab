@@ -970,7 +970,7 @@ Comment: In the scenario covered in the lab, Liberty Core was deployed on the se
 
     2. Review the changes
 
-          cat dev/application-cr.yaml
+            cat dev/application-cr.yaml
 
         ![ILS_application-cr6](./images/media/ILS_application-cr6.png)
 
