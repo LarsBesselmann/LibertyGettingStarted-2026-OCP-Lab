@@ -815,11 +815,11 @@ The current deployment assumes that the application requires Liberty Base entitl
 
                oc get webspherelibertyapplication
 
-        2. To see the demployments including the number of replica, use the command:
+        2. To see the deployments including the number of replica, use the command:
 
                oc get deployments
 
-        3. To get more details about the deployment, use the following command:
+        3. To get more details about the new deployment, use the following command:
 
                oc describe deployment plantsbywebsphereee6s
 
