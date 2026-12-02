@@ -770,7 +770,7 @@ The current deployment assumes that the application requires Liberty Base entitl
     - Compare the list of installed features (via command `productInfo featureInfo`) with the list of features per edition at:
     https://www.ibm.com/support/knowledgecenter/SSAW57_liberty/com.ibm.websphere.wlp.nd.multiplatform.doc/ae/rwlp_feat.html
 
-    - Install the Liberty Core license file (wlp-core-license.jar).    You can find  the details at:
+    - Install the Liberty Core license file (wlp-core-license.jar). The license file installation will fail if the Liberty installation contains features not covered by the license. After the license file is installed, you cannot install features that are not covered by the license. You can find more details at:
         https://www.ibm.com/docs/en/was-liberty/core?topic=archives-applying-license-liberty-installations
 
 
