@@ -781,7 +781,7 @@ The current deployment assumes that the application requires Liberty Base entitl
             cd ~/Student/deploy
             cp -r dev stage
 
-    2. For the stage environment, change the name of the Liberty application from `plantsbywebsphereee6` to `plantsbywebsphereee6s`:
+    2. For the stage environment, change the name of the Liberty application and deployment from `plantsbywebsphereee6` to `plantsbywebsphereee6s`:
 
            sed -i '0,/name: plantsbywebsphereee6/s/name: plantsbywebsphereee6/name: plantsbywebsphereee6s/' stage/application-cr.yaml
 
@@ -811,17 +811,23 @@ The current deployment assumes that the application requires Liberty Base entitl
 
     7. Take a look at the deployment status:
 
-           oc get deployments
+        1. To get the status of all WebSphere Liberty applications, use the following command:
 
-        You can also use the following command to get more details about the deployment:
+               oc get webspherelibertyapplication
 
-            oc describe deployment plantsbywebsphereee6s
+        2. To see the demployments including the number of replica, use the command:
 
-        Finally, take a look at the status of the pods:
+               oc get deployments
 
-             oc get pods
+        3. To get more details about the deployment, use the following command:
+
+               oc describe deployment plantsbywebsphereee6s
+
+        4. To verify that all replica have been started, use the command:
+
+               oc get pods
         
-        Wait until the pods have been created.
+        5. Wait until all pods are running before proceeding with the next step.
 
     8. Reload the ILS Status page and take a look at the changes.
 
