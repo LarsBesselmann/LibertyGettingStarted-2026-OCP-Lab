@@ -871,18 +871,18 @@ Comment: In the scenario covered in the lab, Liberty Core was deployed on the se
 
     As you can see, **Liberty Core** is not listed. This is due to the fact that the first peak value of 2 for EAR was on the first day when Liberty Core was not deployed and the metricQuantity of 2 was a result of the WAS deployment (where WAS was deployed with EAR annotations but without a CPU limit defined). 
 
-3. Review the **IBM License Service Snapshot** audit_snapshot*.zip:
+3. Review the **IBM License Service Snapshot** audit_snapshot zip:
 
-    In the screenshots below, I deployed Liberty Core on the second day. Therefore the following screenshots might look slightly different than yours. Below the instructions to create your own snapshot. But if you prefer, you can also use the following snapshot:
+    In the screenshots below, I deployed Liberty Core on the second day. Therefore the screenshots might look slightly different than yours. Below the instructions to create your own snapshot. If you prefer, you can also use the following snapshot:
     
-       ls ~/Student/ILS/audit_snapshot_2026-11-02_2026-12-02_itz-eghtd1-master-1.zip
+       ls ~/Student/ILS/audit_snapshot_1_*.zip
 
 
     1. Backup existing snapshots and retrieve the snapshot
 
            mkdir -p ~/Student/ILS_reports/backups
            cd ~/Student/ILS_reports
-           mv report_*.zip backups
+           mv audit_snapshot_*.zip backups
            timestamp=$(date +"%Y-%m-%d_%H_%M_%S")
            curl -k "https://${LICENSING_URL}/snapshot?token=${TOKEN}" --output audit_snapshot_$timestamp.zip
 
@@ -1081,7 +1081,7 @@ To get more insight, let's take a look at the snapshot.
 
            mkdir -p ~/Student/ILS_reports/backups
            cd ~/Student/ILS_reports
-           mv report_*.zip backups
+           mv audit_snapshot_*.zip backups
            cp ~/Student/ILS/audit_snapshot_*a.zip .
 
     2. Extract the content into a temp directory:
