@@ -988,9 +988,9 @@ Comment: In the scenario covered in the lab, Liberty Core was deployed on the se
         - **WebSphere Application Server Liberty Core** with 10 pods of 0.8 cores each, so 8 cores in total.
             - This results in a Liberty Core metric value of 8. 
             - Due to the EAR ratio 11:1, this deployment requires 1 VPC of EAR.
-        - **WebSphere Application Server** (Base) with 5 pods of 0.8 cores each, so 4 cores in total.
-            - This results in a WAS metric value of 4. 
-            - Due to the EAR ratio 11:2, this deployment requires 1 VPC of EAR. 
+        - **WebSphere Application Server** (Base) with 5 pods of 1.2 cores each, so 6 cores in total.
+            - This results in a WAS metric value of 6. 
+            - Due to the EAR ratio 11:2, this deployment requires 2 VPC of EAR. 
 
     5. Access the **IBM License Service** page for **Products**:
 
