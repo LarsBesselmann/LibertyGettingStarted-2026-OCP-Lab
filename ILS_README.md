@@ -896,18 +896,14 @@ Comment: In the scenario covered in the lab, Liberty Core was deployed on the se
 
            column -t -s, temp/bundled_products_20*.csv | less -S
 
-        ![ILS_bundled_products_csv.png](./images/media/ILS_bundled_products_csv.png)
+        ![ILS_bundled_products_1_csv.png](./images/media/ILS_bundled_products_1_csv.png)
 
         To make it more readable, here the main content.
 
-        ![ILS_bundled_products_csv_right.png](./images/media/ILS_bundled_products_csv_extract.png)
+        ![ILS_bundled_products_1_csv_extract.png](./images/media/ILS_bundled_products_1_csv_extract.png)
 
-        As you can see, the report contains the different bundled products (here WAS and Liberty Core), their converted quantity and their peak and the date when the peak happened.
-
-        Depending on the timing when doing the different deployments, ILS might also report the case where the EAR annotations were applied but the cpu limits not. In that case, WAS Base would be counted with 8 cores of WAS and the output could also look like this:
-
-        ![ILS_bundled_products_csv_right_V2.png](./images/media/ILS_bundled_products_csv_extract_V2.png)
-
+        As you can see, the report contains only one bundled product which WAS. The cloudpakId represents IBM Enterprise Application Runtimes, see for example at 
+        https://www.ibm.com/docs/en/was-liberty/base?topic=container-tracking-liberty-license-use-in-kubernetes#twlp_ins_license_service__ear-base
 
         Press `q`to quit the view.
 
@@ -915,44 +911,33 @@ Comment: In the scenario covered in the lab, Liberty Core was deployed on the se
 
            column -t -s, temp/products_20*.csv | less -S
 
-        ![ILS_products_csv.png](./images/media/ILS_products_csv.png)
+        ![ILS_products_1_csv.png](./images/media/ILS_products_1_csv.png)
 
         As you can see, the report contains the different products (here EAR and WAS), their metric, their peak quantity and the date when the peak happened.
-
-        In case where EAR without CPU limit was reported, the output could look like this:
-
-        ![ILS_products_csv_V2.png](./images/media/ILS_products_csv_V2.png)
-
-        It could also happen that WAS is not reported at all.
 
         Press `q`to quit the view.
 
 
     5. Review the csv for **bundled products daily**
 
-        To get more details where the overall numbers come from, take a look at the daily's reports.
+        To get more details where the peak numbers come from, take a look at the daily's reports.
 
            column -t -s, temp/bundled_products_daily_*.csv | less -S
 
-        ![ILS_bundled_products_daily_csv.png](./images/media/ILS_bundled_products_daily_csv.png)
+        ![ILS_bundled_products_daily_1_csv.png](./images/media/ILS_bundled_products_daily_1_csv.png)
 
         To make it more readable, here the main content.
 
-        ![ILS_bundled_products_daily_extract_csv.png](./images/media/ILS_bundled_products_daily_extract_csv.png)
+        ![ILS_bundled_products_daily_1_extract_csv.png](./images/media/ILS_bundled_products_daily_1_extract_csv.png)
 
 
-        As you can see from the screenshot (which was captured after running ILS for two days), the report contains per day the different bundled products (here WAS and Liberty Core), their converted quantity and their peak of the day.
-        In case you run your environment only for one day, you only see the values for the first day.
-        - For Liberty Core, all 10 Liberty Core pods with 0.8 cores each kept running over the two days. This results in a **MetricMeasuredQuantity of 8** at both days which converts for Liberty Core into a **metricConvertedQuantity of 1**. 
-
-        - For WAS, the final WAS deployment consisted of 5 pods with 0.8 cores each. This results in a **MetricMeasuredQuantity of 4** which converts for WAS Base into a **metricConvertedQuantity of 1**.  
-
-        If ILS also detected the temporary deployment of WAS without cpu limit, the report might look like this:
-
-        ![ILS_bundled_products_daily_extract_csv_V2.png](./images/media/ILS_bundled_products_daily_extract_csv_V2.png)
-
-        - On the first day, the first WAS deployment with EAR annotations had no cpu limit defined so that the whole worker node with 8 cores was counted. This results in a **MetricMeasuredQuantity of 8** which converts for WAS Base into a **metricConvertedQuantity of 2**.
-        - On the first day, the final WAS deployment with EAR annotations which also ran the second day consisted of 5 pods with 0.8 cores each. This results in a **MetricMeasuredQuantity of 4** which converts for WAS Base into a **metricConvertedQuantity of 1**.
+        As you can see from the screenshot (which was captured after the first Liberty Core deployment on the second day), the report contains per day the different bundled products (here WAS and Liberty Core), their converted quantity and their peak of the day.
+        In case you run your environment only for one day, you see a mix.
+        - On the **first day**, only WAS was deployed. As the initial deployment with EAR annotations had no CPU Limit, 8 cores have been reported which result into a **MetricMeasuredQuantity of 8** which converts into a **metricConvertedQuantity of 2**.  
+        - On the **second day** both bundled products **WAS** and **Liberty Core** are reported.
+            - **Liberty Core** with 10 pods of 0.8 cores each results in a **MetricMeasuredQuantity of 8** which converts into a **metricConvertedQuantity of 1** for EAR. 
+            - **WAS** with 5 pods with 0.8 cores each results in a **MetricMeasuredQuantity of 4** which converts into a **metricConvertedQuantity of 1** for EAR.  
+        - The overall **metricConvertedQuantity** for EAR is 2 on both dates.
 
         Press `q`to quit the view.
 
@@ -960,19 +945,13 @@ Comment: In the scenario covered in the lab, Liberty Core was deployed on the se
 
            column -t -s, temp/products_daily_*.csv | less -S
 
-        ![ILS_products_daily_csv.png](./images/media/ILS_products_daily_csv.png)
+        ![ILS_products_daily_1_csv.png](./images/media/ILS_products_daily_1_csv.png)
 
-        As you can see from the screenshot (which was captured after running ILS for two days), the report contains per day the different products (here only EAR), their metric quantity and their peak of the day.
-        - For EAR, the value of Metric Quantity was 2 on both days. See **products daily** above for details.
+        As you can see from the screenshot (which was captured after running ILS for two days), the report contains per day the different products (here EAR and WAS), their metric quantity and their peak of the day. In case you run your environment only for one day, you only see a mix.
 
-        If the scanner also detected the inital WAS deployment without EAR annotations and also the WAS deployment without CPU limits, the outpt might look like this:
+        - For EAR, the value of Metric Quantity is 2 on both days. See **bundled products daily** above for details.
 
-        ![ILS_products_daily_csv_V2.png](./images/media/ILS_products_daily_csv_V2.png)
-
-        As you can see from the screenshot (which was captured after running ILS for two days), the report contains per day the different products (here EAR and WAS), their metric quantity and their peak of the day. In case you run your environment only for one day, you only see the values for the first day.
-        - For EAR, the value of Metric Quantity was 3 the first day but 2 the second day. This is due to the fact that the WAS setup was changed during the first day. See **bundled products daily** above for details.
-
-        - WAS based on PVUs metric is only listed on the first day. This is caused by the fact that the initial WAS deployment did not have any annotations defined, so the defaults were used (which is WAS based on PVUs). As no cpu limit was defined at that time, the whole worker node was counted which results based on 70 PVUs per core into 560 PVUs. 
+        - **WAS** based on the PVUs metric is only listed on the first day. This is caused by the fact that the initial WAS deployment did not have any annotations defined, so the defaults were used (which is WAS based on PVUs). As no cpu limit was defined at that time, the whole worker node was counted which results based on 70 PVUs per core into 560 PVUs. 
         As this deployment was removed during the first day, the product is no longer listed on day 2.
 
         Press `q`to quit the view.
