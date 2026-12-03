@@ -1029,15 +1029,23 @@ Comment: In the scenario covered in the lab, Liberty Core was deployed on the se
 ## 4.5: License capping 
 
 IBM License Service applies capping on node level if the sum of pods cpu limits exceeds the node capacity. Capping is indicated in the ILS Status Page by the message "**Capping at node level - sum of pods cpu limits exceeds node capacity**". 
-You will now trigger a deployment that causes such a capping.
+You will now trigger a deployment of Liberty Core that will cause a capping.
 
-1. Access the ILS Status Page:
+## 4.5.1: Trigger License capping 
+
+1. Open the ILS Status Page to review the current reporting:
+    Either reload the related browser page or open it via: 
 
        /usr/bin/xdg-open "https://${LICENSING_URL}/status?token=${TOKEN}"
 
     ![ILS_Status-Page-Capping1.png](./images/media/ILS_Status-Page-Capping1.png)
 
-2. Change the CPU limit for stage from 0.8 to 2.5.
+    - The metric value for EAR should be 3.
+    - Liberty Core should be reported with a metric value of 8
+    - WebSphere Application Server should be reported with a metric value of 6
+    
+
+2. For the Liberty Core deployment in stage, change the CPU limit from 0.8 to 2.5.
 
        cd ~/Student/deploy
        sed -i "s|cpu: 800m|cpu: 2500m|g" stage/application-cr.yaml
@@ -1062,25 +1070,23 @@ You will now trigger a deployment that causes such a capping.
 
     ![ILS_Status-Page-Capping2.png](./images/media/ILS_Status-Page-Capping2.png)
     
-    As you can see, the two products are still contributing to the overall number of entitlements.
-    - WebSphere Application Server (Base) contributes as before with 5 pods of 0.8 cores each, so 4 cores in total. 
-        - This results in a WAS metric value of 4. 
-        - Due to the EAR ratio 11:2, this deployment requires 1 VPC of EAR.
+    As you can see, the metric value for EAR has increased from 3 to 4.
+    - WebSphere Application Server (Base) contributes as before with 5 pods of 1.1 cores each, so 5.5 cores in total. 
+        - This results in a WAS metric value of 6. 
+        - Due to the EAR ratio 11:2, this deployment requires 2 VPC of EAR.
 
     - WebSphere Application Server Liberty Core contributes with 10 pods of 2.5 cores each 16 cores in total.
         - In a Kubernetes cluster with 25 or more cores, the Liberty Core deployment would result in a Liberty Core metric value of 25. 
         - But as you can see from the screenshot, there is some capping on node 2 indicated by the message "**Capping at node level - sum of pods cpu limits exceeds node capacity**".
-            - 3 of the 10 Liberty Core pods are deployed to the first node. The sum of the pod cpu limits on that node is 7.5. 
+            - 3 of the 10 Liberty Core pods are deployed to the first node. The sum of the pod cpu limits on that node is 7.5 which is less than the node capacity of 8 cores. 
             - 7 of the 10 Liberty Core pods are deployed to the second node. The sum of the pod cpu limits on that node is 17.5 (7 x 2.5) while the node capacity is 8 cores. Due to this, only 8 cores are counted for the second node. 
-        - In total 15.5 cores will be counted for all LIberty Core pods which results in a Liberty Core metric value of 16.
+        - In total 15.5 cores are counted for all Liberty Core pods which results in a Liberty Core metric value of 16.
         - Due to the EAR ratio 11:1, this deployment requires 2 VPC of EAR.
     
     As you have seen from the scenario above, the capping happened on node level and the capping is done per product.
 
 
-## 4.6: Review again the other statistics of the IBM License Service (ILS)
-
-## 4.6.1: Review the statistcs in the ILS portal
+## 4.5.2: Review the statistcs in the ILS portal
 
 1. Access the **IBM License Service** page for **Products**:
 
@@ -1113,7 +1119,7 @@ You will now trigger a deployment that causes such a capping.
 
 To get more insight, let's take a look at the snapshot.
 
-## 4.6.2: Review the statistics in the ILS snapshot
+## 4.5.3: Review the statistics in the ILS snapshot
 
 
 1. Review the snapshot
@@ -1190,7 +1196,7 @@ To get more insight, let's take a look at the snapshot.
             
         Press `q`to quit the view.
 
-## 4.7: Create a deployment for another bundle
+## 4.6: Create a deployment for another bundle
 
 Now let's try take a look what happens if you deploy another WAS Base instance but with a different prodct bundle.
 
