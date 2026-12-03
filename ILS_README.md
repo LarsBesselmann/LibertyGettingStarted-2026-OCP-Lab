@@ -873,7 +873,7 @@ Comment: In the scenario covered in the lab, Liberty Core was deployed on the se
 
 3. Review the **IBM License Service Snapshot** audit_snapshot zip:
 
-    In the screenshots below, I deployed Liberty Core on the second day. Therefore the screenshots might look slightly different than yours. Below the instructions to create your own snapshot. If you prefer, you can also use the following snapshot:
+    In the screenshots below, Liberty Core was deployed on the second day. Therefore the screenshots might look slightly different than yours. Below the instructions to create your own snapshot. If you prefer, you can also use the following snapshot:
     
        ls ~/Student/ILS/audit_snapshot_1_*.zip
 
@@ -1021,7 +1021,7 @@ Comment: In the scenario covered in the lab, Liberty Core was deployed on the se
         - **Liberty Core** is now listed and contributes a **metricConvertedQuantity of 1**. The peak value was reached first on the first day.
         - **WAS** now contributes a **metricConvertedQuantity of 2** to EAR. The peak value was reached first on the second day.
 
-    6. Feel free to create a new snapshot or take at the one that has been captured during tutorial creation. 
+    6. Feel free to create a new snapshot or take a look at the one that has been captured during tutorial creation. 
 
             ls ~/Student/ILS/audit_snapshot_2_*.zip
 
@@ -1033,6 +1033,8 @@ You will now trigger a deployment of Liberty Core that will cause a capping.
 
 ## 4.5.1: Trigger License capping 
 
+Comment: In the scenario covered in the lab, Liberty Core capping was triggered on the third day to provide more insight.
+
 1. Open the ILS Status Page to review the current reporting:
     Either reload the related browser page or open it via: 
 
@@ -1040,9 +1042,9 @@ You will now trigger a deployment of Liberty Core that will cause a capping.
 
     ![ILS_Status-Page-Capping1.png](./images/media/ILS_Status-Page-Capping1.png)
 
-    - The metric value for EAR should be 3.
-    - Liberty Core should be reported with a metric value of 8
-    - WebSphere Application Server should be reported with a metric value of 6
+    - The metric value for Enterprise Application Runtimes should be 3 as in the screenshot.
+    - The metric value for WAS Liberty Core should be 8.
+    - The metric value for WebSphere Application Server should be 6.
     
 
 2. For the Liberty Core deployment in stage, change the CPU limit from 0.8 to 2.5.
@@ -1090,55 +1092,64 @@ You will now trigger a deployment of Liberty Core that will cause a capping.
 
 1. Access the **IBM License Service** page for **Products**:
 
+    Either reload the related browser page or open it via:
+
        /usr/bin/xdg-open "https://${LICENSING_URL}/products?token=${TOKEN}"
     
     As you can see in the screenshot, the product page contains 2 products with their peak date.
 
     ![ILS_Products_Page_Capping.png](./images/media/ILS_Products_Page_Capping.png)
     
-    For each product, the quantities are reported:
+    For each product, the peak quantities are reported together with the peak date:
 
-    - IBM Enterprise Application Runtimes with a quantity of 3 VPCs.
+    - IBM Enterprise Application Runtimes with a quantity of 4 VPCs.
+
+        As the peak for EAR was triggered by the capping scenario, the metricPeakDate in the screenshot is the third day.
     - WebSphere Application Server with a quantity of 560 PVUs.
+    
+        As the peak for WAS was triggered by the initial deployment without annotations, the metricPeakDate in the screenshot is the first day.
 
-    This might not reflect the current deployment but the peak deployment. (In the screenshot, it reflects the deployment on day 1, so before the capping scenario.)
     Let's take a look at the page for bundled products.
 
 
 2. Access the **IBM License Service** page for **Bundled products**:
 
+    Either reload the related browser page or open it via: 
+
        /usr/bin/xdg-open "https://${LICENSING_URL}/bundled_products?token=${TOKEN}" 
     
     ![ILS_Bundled_Products_Page_Capping.png](./images/media/ILS_Bundled_Products_Page_Capping.png)
 
-    For each bundled product, the peak quantities are reported for the peak date:
+    For the peak date per product, the quantities of the bundled products are reported. In the screenshot, these are the values for the third day:
     
-    - IBM WebSphere Application Server with a metricMeasuredQuantity of 8 and a metricConvertedQuantity of 2 based on the EAR ratio 11:2.
+    - IBM WebSphere Application Server with a metricMeasuredQuantity of 6 and a metricConvertedQuantity of 2 based on the EAR ratio 11:2.
 
-    - IBM WebSphere Application Server Liberty Core with a metricMeasuredQuantity of 8 VPCs and a metricConvertedQuantity of 1 based on the EAR ratio 11:1.
+    - IBM WebSphere Application Server Liberty Core with a metricMeasuredQuantity of 16 VPCs and a metricConvertedQuantity of 2 based on the EAR ratio 11:1.
 
 To get more insight, let's take a look at the snapshot.
 
 ## 4.5.3: Review the statistics in the ILS snapshot
 
+In the screenshots below, Liberty Core was deployed on the second day. The capping scenario was done on the third day. 
+Therefore the screenshots might look slightly different than yours. Below the instructions to create your own snapshot. If you prefer, you can also use the following snapshot:
+    
+       ls ~/Student/ILS/audit_snapshot_3_*.zip
 
 1. Review the snapshot
-
-    A snapshot has been provided to illustrate how the snapshot looks like after several days. The benefit is that it demonstrates how the license conting changed over days. 
-
 
     1. Backup existing snapshots and retrieve the snapshot
 
            mkdir -p ~/Student/ILS_reports/backups
            cd ~/Student/ILS_reports
            mv audit_snapshot_*.zip backups
-           cp ~/Student/ILS/audit_snapshot_*a.zip .
+           timestamp=$(date +"%Y-%m-%d_%H_%M_%S")
+           curl -k "https://${LICENSING_URL}/snapshot?token=${TOKEN}" --output audit_snapshot_$timestamp.zip
 
     2. Extract the content into a temp directory:
 
            rm -rf ~/Student/ILS_reports/temp 
            mkdir -p ~/Student/ILS_reports/temp 
-           unzip audit*.zip -d ~/Student/ILS_reports/temp 
+           unzip audit_snapshot_*.zip -d ~/Student/ILS_reports/temp 
 
     3. Review the csv for **products**  
 
