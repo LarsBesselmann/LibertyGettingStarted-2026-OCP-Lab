@@ -1155,9 +1155,9 @@ Therefore the screenshots might look slightly different than yours. Below the in
 
            column -t -s, temp/products_20*.csv | less -S
 
-        ![ILS_products_csv.png](./images/media/ILS_products_csv_Capping.png)
+        ![ILS_products_csv_Capping.png](./images/media/ILS_products_csv_Capping.png)
 
-        In the screenshot, the peak value for EAR as well as for WAS was first achieved on the first day. Next take a look at the products daily statistics to verify that the peak occured on the first day.
+        In the screenshot, the peak value for EAR was first achieved on the thrid day while the peak for WAS was first achieved on the first day. Next take a look at the products daily statistics to verify that the peak occured on the first day.
 
         Press `q`to quit the view.
 
@@ -1167,9 +1167,9 @@ Therefore the screenshots might look slightly different than yours. Below the in
 
         ![ILS_products_daily_csv_Capping.png](./images/media/ILS_products_daily_csv_Capping.png)
 
-        In the screenshot, you can see metricQuantity per day and product: 
-        - For EAR, the metricQuantity of 3 was first achieved on the first day but the same at the days after. This is why the first day is selected. 
-        - For WAS, the metricQuantity of 560 was on the first day and the product was not detected on the later days.
+        In the screenshot, you can see metricQuantity per day and product. For each product, you can also see the product id: 
+        - For EAR, the metricQuantity increased from day to day due to the additional workload that was added. The metricQuantity peak of 4 was first achieved on the third day. 
+        - For WAS, the metricQuantity of 560 was on the first day and the product was not detected on the later days. 
 
         Next take a look which bundled products contributed to that peak.
 
@@ -1177,15 +1177,15 @@ Therefore the screenshots might look slightly different than yours. Below the in
 
            column -t -s, temp/bundled_products_20*.csv | less -S
 
-        ![ILS_bundled_products_extract_csv_Capping.png](./images/media/ILS_bundled_products_extract_csv_Capping.png)
+        ![ILS_bundled_products_csv_Capping_extract.png](./images/media/ILS_bundled_products_csv_Capping_extract.png)
 
-        In the screenshot, you can see the products contributing to the peak:
-        - Liberty Core is listed with 8 cores (metricMeasuredQuantity) which results into 1 VPCs of EAR (metricConvertedQuantity). <br>
-        (Hint: This was the Liberty Core deployment of 10 pods of 0.8 cores each.)
-        - WAS is listed with 8 cores (metricMeasuredQuantity) which results into 1 VPCs of EAR (metricConvertedQuantity). <br>
-        (Hint: This was the WAS deployment without CPU limit defined.)
+        In the screenshot, you can see that the peak for EAR was on the third day and the following bundled products contributing to the peak:
+        - Liberty Core is listed with 16 cores (metricMeasuredQuantity) which results into 2 VPCs of EAR (metricConvertedQuantity). <br>
+        (Hint: This was the Liberty Core deployment of 10 pods of 2.5 cores each.)
+        - WAS is listed with 6 cores (metricMeasuredQuantity) which results into 2 VPCs of EAR (metricConvertedQuantity). <br>
+        (Hint: This was the WAS deployment with 5 pods of 1.1 cores each.)
 
-        Finally review how the usage of the bundled products changed over the days.
+        Finally let's review how the usage of the bundled products changed over the days.
         
         Press `q`to quit the view.
 
@@ -1193,17 +1193,21 @@ Therefore the screenshots might look slightly different than yours. Below the in
 
            column -t -s, temp/bundled_products_daily_*.csv | less -S
 
-        ![ILS_bundled_products_daily_extract_csv_Capping.png](./images/media/ILS_bundled_products_daily_extract_csv_Capping.png)
+        ![ILS_bundled_products_daily_csv_Capping_extract.png](./images/media/ILS_bundled_products_daily_csv_Capping_extract.png)
 
-        In the screenshot, you can see that the metricConvertedQuantity for Liberty Core in EAR increased from 1 on the first day to 2 on the second day while the metricConvertedQuantity for WAS Base in EAR decreased from 2 to 1. So overall the EAR quantity in total kept as 3. 
+        In the screenshot, you can see for the bundled products in EAR: 
+        - The metricConvertedQuantity for Liberty Core increased from 1 on the second day to 2 on the third day.
+        - The metricConvertedQuantity for WAS Base was stable at 2 on all three days. 
+        - The EAR quantity in total was 2 on the first day, 3 on the second day and 4 at the third day. 
 
         To reflect where the peaks per day and product come from:
         - For Liberty Core: 
-            - 2026-11-24: The metricMeasuredQuantity 8 reflects the 10 pods of 0.8 cores each
-            - 2026-11-25: The metricMeasuredQuantity 16 reflects the 10 pods of 2.5 cores each and capping applied
+            - Day 2: The metricMeasuredQuantity 8 reflects the 10 pods of 0.8 cores each
+            - Day 3: The metricMeasuredQuantity 16 reflects the 10 pods of 2.5 cores each and capping applied
         - For WAS Base: 
-            - 2026-11-24: The metricMeasuredQuantity 8 reflects the initial deployment without CPU limit which resulted in the full worker node to be counted.
-            - 2026-11-25: The metricMeasuredQuantity 4 reflects the 5 pods of 0.8 cores each.
+            - Day 1: The metricMeasuredQuantity 8 reflects the 1 pod with EAR annotations but without CPU limit defined.
+            - Day 2: The metricMeasuredQuantity 6 reflects the 5 pods of 1.1 cores each.
+            - Day 3: The metricMeasuredQuantity 6 reflects the 5 pods of 1.1 cores each.
             
         Press `q`to quit the view.
 
