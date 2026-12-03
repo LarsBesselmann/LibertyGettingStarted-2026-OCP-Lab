@@ -1202,6 +1202,7 @@ Therefore the screenshots might look slightly different than yours. Below the in
 
         To reflect where the peaks per day and product come from:
         - For Liberty Core: 
+            - Day 1: There was no WAS Liberty Core deployment, so nothing to report
             - Day 2: The metricMeasuredQuantity 8 reflects the 10 pods of 0.8 cores each
             - Day 3: The metricMeasuredQuantity 16 reflects the 10 pods of 2.5 cores each and capping applied
         - For WAS Base: 
@@ -1220,8 +1221,6 @@ Now let's try take a look what happens if you deploy another WAS Base instance b
        /usr/bin/xdg-open "https://${LICENSING_URL}/status?token=${TOKEN}"
 
     ![ILS_Status-Page-test1.png](./images/media/ILS_Status-Page-test1.png)
-
-    Hint: You might recognize that he metric value for Liberty Core has changed from 16 to 19. This is due to the fact that the deployment now happened on all three nodes. For two nodes, capping was applied but for the third node not. This results into 2 x 8 cores + 1 x 2.5 cores = 18.5 cores which is rounded up to 19.
 
 2. Let's create a third application and deployment, this time again for WAS Base but for the bundle WebSphere Hybrid Edition (WSHE).
  
@@ -1262,22 +1261,22 @@ Now let's try take a look what happens if you deploy another WAS Base instance b
 
 3. Reload the ILS Status page and take a look at the changes.
 
-    ![ILS_Status-Page-5WLP-test1.png](./images/media/ILS_Status-Page-5WLP-test1.png)
+    ![ILS_Status-Page-test1a.png](./images/media/ILS_Status-Page-test1a.png)
     
     As you can see, two bundles are listed now:
-    - IBM Enterprise Application Runtimes with a metric value of 3 (as before)
-    - IBM WebSphere Hybrid Edition with a metric value of 1 (new)
+    - **IBM Enterprise Application Runtimes** with a metric value of 4 (as before)
+    - **IBM WebSphere Hybrid Edition** with a metric value of 1 (new)
 
     Scroll down to the section **Bundled products**:
 
-    ![ILS_Status-Page-5WLP-test2.png](./images/media/ILS_Status-Page-5WLP-test2.png)
+    ![ILS_Status-Page-test1b.png](./images/media/ILS_Status-Page-test1b.png)
     
     - The details for Liberty Core and WAS Base related to the EAR deployment did not change. 
-    - But as you can see, there is a new block for WAS Base related to WSHE. 0.8 cores were detected, which are rounded up to 1 core and based on the WSHE ratio 4:1 for WAS Base, 1 VPC of WSHE is required.
+    - There is a new block for WAS Base related to WSHE (different Product ID and different Product Ratio). One pod with 1.1 cores was detected, which is rounded up to 2 core (see Metric Value) and results based on the WSHE ratio 4:1 for WAS Base into 1 VPC of WSHE.
     
     <br>
 
-    **Result: The current deployment with 10 pods of Liberty Core and 6 pods of WAS Base requires 3 VPCs of EAR plus 1 VPC of WSHE.**
+    **Result: The current deployment with 10 pods of Liberty Core and 6 pods of WAS Base requires 4 VPCs of EAR plus 1 VPC of WSHE.**
 
     <br>
     
@@ -1296,15 +1295,18 @@ Now let's try take a look what happens if you deploy another WAS Base instance b
 
 5. Reload the ILS Status page and take a look at the changes.
 
-    ![ILS_Status-Page-5WLP-test3.png](./images/media/ILS_Status-Page-5WLP-test3.png)
+    ![ILS_Status-Page-test1c.png](./images/media/ILS_Status-Page-test1c.png)
     
     As you can see, only EAR is listed now:
-    - IBM Enterprise Application Runtimes with a metric value of 3 (as before)
+    - **IBM Enterprise Application Runtimes** with a metric value of 4 (as before)
+    - **WebSphere Aplication Server Liberty Core** has the metric value of 16 as before.
+    - **WebSphere Aplication Server** has the metric value of 7 now (6 before).
 
     <br>    
 
-    **Result: The same deployment with 10 pods of Liberty Core and 6 pods of WAS Base but licensed via EAR requires no additional entitlement.**
-
+    **Result:** 
+    - When deploying 5 WAS pods of 1.1 cores each with EAR and 1 pod of 1.1 cores via WSHE, the deployment requires 2 VPCs of EAR plus 1 VPC of WSHE.
+    - When deploying 6 WAS pods of 1.1 cores each with EAR, the deployment requires 2 VPCs of EAR.
     <br>
 
 ### So what does it mean?
@@ -1317,7 +1319,9 @@ Now let's try take a look what happens if you deploy another WAS Base instance b
 
 <br>
 Optional: 
-There is also a snapshot for the mixed bundle scenario, see ~/Student/ILS/audit_snapshot_*b.zip. Feel free to explore it.
+There is also a snapshot for the mixed bundle scenario.
+
+        ls ~/Student/ILS/audit_snapshot_4_*.zip
 
 <br>
 
